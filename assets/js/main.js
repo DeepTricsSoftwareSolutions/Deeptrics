@@ -1,118 +1,198 @@
-// Shared JavaScript for DeepTrics website
+// Shared JavaScript for the DeepTrics website
 
-// Toggle mobile menu (keeps aria-expanded in sync for screen readers)
-function toggleMenu(btn) {
+// ---------------------------------------------------------------------------
+// Site config: the legal entity shown in the footer, by visitor country.
+// Edit the names here; every page reads them from this one place.
+// ---------------------------------------------------------------------------
+const SITE_CONFIG = {
+  legalEntity: {
+    IN: 'DeepTrics Software Solutions Pvt. Ltd.',
+    default: 'DeepTrics LLC'
+  },
+  // GitHub Pages has no edge layer or geo header, so the country is inferred
+  // from the browser's time zone. No permission prompt, no IP lookup service.
+  indiaTimeZones: ['Asia/Kolkata', 'Asia/Calcutta']
+};
+
+// Returns the visitor's country code as far as we can tell ('IN' or '').
+const detectCountry = () => {
+  try {
+    const tz = Intl.DateTimeFormat().resolvedOptions().timeZone || '';
+    return SITE_CONFIG.indiaTimeZones.indexOf(tz) !== -1 ? 'IN' : '';
+  } catch (e) {
+    return '';
+  }
+};
+
+// The HTML ships with the default entity; switch it when the visitor is in India.
+// Done in the browser, so a cached page can never show one country's name to another.
+const setLegalEntity = () => {
+  const name = SITE_CONFIG.legalEntity[detectCountry()] || SITE_CONFIG.legalEntity.default;
+  document.querySelectorAll('[data-legal-entity]').forEach(el => {
+    el.textContent = name;
+  });
+};
+setLegalEntity();
+
+// Keep footer copyright year current automatically
+const setFooterYear = () => {
+  const year = new Date().getFullYear();
+  document.querySelectorAll('.footer-year').forEach(el => {
+    el.textContent = year;
+  });
+};
+setFooterYear();
+
+// ---------------------------------------------------------------------------
+// Mobile menu: button toggles #nav-links, Escape and outside clicks close it.
+// ---------------------------------------------------------------------------
+function toggleMenu(btn, force) {
   const navLinks = document.getElementById('nav-links');
-  if (!navLinks) return;
-  const isOpen = navLinks.classList.toggle('show');
+  if (!navLinks) return false;
+  const isOpen = navLinks.classList.toggle('show', force);
   const burger = btn || document.querySelector('.burger');
-  if (burger) burger.setAttribute('aria-expanded', String(isOpen));
+  if (burger) {
+    burger.setAttribute('aria-expanded', String(isOpen));
+    burger.setAttribute('aria-label', isOpen ? 'Close menu' : 'Open menu');
+  }
+  return isOpen;
 }
 
-// Close mobile menu when clicking outside
-document.addEventListener('click', function(event) {
-  const nav = document.querySelector('nav');
+const initMenu = () => {
   const burger = document.querySelector('.burger');
   const navLinks = document.getElementById('nav-links');
+  if (!burger || !navLinks) return;
 
-  if (navLinks && navLinks.classList.contains('show')) {
-    if (nav && !nav.contains(event.target)) {
-      navLinks.classList.remove('show');
-      if (burger) burger.setAttribute('aria-expanded', 'false');
-    }
-  }
-});
+  burger.addEventListener('click', () => toggleMenu(burger));
 
-// Scroll reveal animation
-const revealOnScroll = () => {
-  const sections = document.querySelectorAll('.section');
-  const triggerBottom = window.innerHeight * 0.85;
-  
-  sections.forEach(section => {
-    const sectionTop = section.getBoundingClientRect().top;
-    if (sectionTop < triggerBottom) {
-      section.classList.add('visible');
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && navLinks.classList.contains('show')) {
+      toggleMenu(burger, false);
+      burger.focus();
     }
   });
-};
 
-// Initialize scroll reveal
-if (document.querySelectorAll('.section').length > 0) {
-  window.addEventListener('scroll', revealOnScroll);
-  window.addEventListener('load', revealOnScroll);
-}
-
-// Typewriter effect for motto
-const initTypewriter = () => {
-  const quote = document.querySelector('#motto');
-  if (!quote) return;
-  
-  const fullText = quote.textContent;
-  let i = 0;
-
-  function typeWriter() {
-    if (i < fullText.length) {
-      quote.textContent += fullText.charAt(i);
-      i++;
-      setTimeout(typeWriter, 50);
-    } else {
-      setTimeout(() => {
-        quote.textContent = "";
-        i = 0;
-        typeWriter();
-      }, 3000);
+  document.addEventListener('click', (event) => {
+    if (!navLinks.classList.contains('show')) return;
+    if (!navLinks.contains(event.target) && !burger.contains(event.target)) {
+      toggleMenu(burger, false);
     }
-  }
+  });
 
-  window.addEventListener('load', () => {
-    quote.textContent = "";
-    typeWriter();
+  // Close after following an in-page link from the menu
+  navLinks.addEventListener('click', (event) => {
+    if (event.target.closest('a')) toggleMenu(burger, false);
   });
 };
+initMenu();
 
-// Initialize typewriter if element exists
-initTypewriter();
-
-// Contact form Web App URL - create a separate Web App for Contact (Part 2 in docs/GOOGLE_SHEETS_SETUP.md)
-// Replace with your Contact Form Web App URL; using the Apply form URL below will not store Contact data correctly
+// ---------------------------------------------------------------------------
+// Contact form (Google Apps Script). Inline validation, ?topic= preselect.
+// ---------------------------------------------------------------------------
+// Contact form Web App URL (Part 2 in docs/GOOGLE_SHEETS_SETUP.md)
 const CONTACT_FORM_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwk59RnV2PlZzTkj2IrnXxvH2D1wxP4O-iBXMQRKbuipHDBOAtLzOSMbxylGiV7dCOQLw/exec';
 
-// Form submission handler
+// ?topic= (and the older ?type=) slugs mapped to the subject options
+const CONTACT_TOPICS = {
+  general: 'General inquiry',
+  quote: 'Request a quote',
+  project: 'Start a new project',
+  updates: 'Product updates and waitlist',
+  notify: 'Product updates and waitlist',
+  waitlist: 'Product updates and waitlist',
+  partnership: 'Partnership',
+  internship: 'Internship question'
+};
+
+const setContactTopic = () => {
+  const subject = document.getElementById('contactSubject');
+  if (!subject) return;
+  const params = new URLSearchParams(window.location.search);
+  const raw = (params.get('topic') || params.get('type') || '').trim();
+  if (!raw) return;
+  const value = CONTACT_TOPICS[raw.toLowerCase()] || raw;
+  const match = Array.prototype.find.call(subject.options, o => o.value.toLowerCase() === value.toLowerCase());
+  if (match) subject.value = match.value;
+};
+setContactTopic();
+
+const CONTACT_MESSAGES = {
+  valueMissing: {
+    contactName: 'Please enter your name.',
+    contactEmail: 'Please enter your email address.',
+    contactSubject: 'Please choose a topic.',
+    contactMessage: 'Please write a message.'
+  },
+  typeMismatch: 'Please enter a valid email address, like name@example.com.',
+  success: 'Thank you. Your message has been sent, and we will get back to you soon.',
+  failure: 'Sorry, your message could not be sent. Please check your connection and try again.'
+};
+
+const validateField = (field) => {
+  const error = document.getElementById(field.id + '-error');
+  let message = '';
+  if (field.validity.valueMissing || (field.required && !field.value.trim())) {
+    message = CONTACT_MESSAGES.valueMissing[field.id] || 'This field is required.';
+  } else if (field.validity.typeMismatch) {
+    message = CONTACT_MESSAGES.typeMismatch;
+  }
+  if (message) field.setAttribute('aria-invalid', 'true');
+  else field.removeAttribute('aria-invalid');
+  if (error) error.textContent = message;
+  return !message;
+};
+
 const initContactForm = () => {
   const form = document.getElementById('myForm');
   if (!form) return;
-  
+
   const status = document.getElementById('contactStatus');
   const formWrapper = document.getElementById('contactFormWrapper');
-  const spinner = document.getElementById('spinner');
+  const submitBtn = form.querySelector('button[type="submit"]');
+  const fields = Array.prototype.slice.call(form.querySelectorAll('input[required], select[required], textarea[required]'));
 
   const setStatus = (message, type) => {
     if (!status) return;
     status.textContent = message;
-    status.className = 'form-status ' + (type === 'success' ? 'success-message' : 'error-message');
+    status.className = 'form-status' + (type ? ' ' + type + '-message' : '');
   };
+
+  // Re-check a field once the visitor has corrected it
+  fields.forEach(field => {
+    const evt = field.tagName === 'SELECT' ? 'change' : 'input';
+    field.addEventListener(evt, () => {
+      if (field.getAttribute('aria-invalid') === 'true') validateField(field);
+    });
+    field.addEventListener('blur', () => {
+      if (field.value.trim()) validateField(field);
+    });
+  });
 
   form.addEventListener('submit', function(e) {
     e.preventDefault();
 
-    // Honeypot: real users never see/fill this. If filled, it's a bot —
-    // pretend success and drop it silently.
+    // Honeypot: real users never see/fill this. If filled, it's a bot.
+    // Pretend success and drop it silently.
     const honeypot = form.querySelector('input[name="website"]');
     if (honeypot && honeypot.value.trim() !== '') {
-      setStatus('Message sent successfully! We\'ll get back to you soon.', 'success');
+      setStatus(CONTACT_MESSAGES.success, 'success');
       form.reset();
       return;
     }
 
-    if (spinner) {
-      spinner.classList.remove('hidden');
-      spinner.classList.add('show');
-      document.body.style.overflow = 'hidden';
+    const invalid = fields.filter(field => !validateField(field));
+    if (invalid.length) {
+      invalid[0].focus();
+      return;
     }
-    setStatus('', '');
 
-    const formData = new FormData(form);
-    const data = new URLSearchParams(formData);
+    setStatus('', '');
+    if (submitBtn) {
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Sending...';
+    }
+
+    const data = new URLSearchParams(new FormData(form));
     data.delete('website'); // never forward the honeypot to the sheet
 
     // NOTE: 'no-cors' returns an opaque response, so .then() runs even if the
@@ -123,37 +203,25 @@ const initContactForm = () => {
       mode: 'no-cors'
     })
     .then(() => {
-      setStatus('Message sent successfully! We\'ll get back to you soon.', 'success');
       form.reset();
-      if (formWrapper) formWrapper.style.display = 'none';
-      if (status) {
-        status.style.display = 'block';
-        if (typeof status.scrollIntoView === 'function') {
-          status.scrollIntoView({ behavior: 'smooth', block: 'start' });
-        }
-      }
-      
-      if (spinner) {
-        spinner.classList.remove('show');
-        spinner.classList.add('hidden');
-      }
-      document.body.style.overflow = 'auto';
+      if (formWrapper) formWrapper.hidden = true;
+      setStatus(CONTACT_MESSAGES.success, 'success');
+      if (status && typeof status.focus === 'function') status.focus();
     })
     .catch(() => {
-      setStatus('Something went wrong. Please try again.', 'error');
-      
-      if (spinner) {
-        spinner.classList.remove('show');
-        spinner.classList.add('hidden');
+      setStatus(CONTACT_MESSAGES.failure, 'error');
+    })
+    .finally(() => {
+      if (submitBtn) {
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'Send message';
       }
-      document.body.style.overflow = 'auto';
     });
   });
 };
-
-// Initialize contact form if it exists
 initContactForm();
 
+// ---------------------------------------------------------------------------
 // Application form submission handler (Google Sheets)
 const initApplicationForm = () => {
   const form = document.getElementById('globalApplicationForm');
@@ -228,74 +296,3 @@ const initApplicationForm = () => {
 
 // Initialize application form if it exists
 initApplicationForm();
-
-// Smooth scroll for anchor links
-document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-  anchor.addEventListener('click', function (e) {
-    const href = this.getAttribute('href');
-    if (href !== '#' && href.length > 1) {
-      const target = document.querySelector(href);
-      if (target) {
-        e.preventDefault();
-        target.scrollIntoView({
-          behavior: 'smooth',
-          block: 'start'
-        });
-      }
-    }
-  });
-});
-
-// Add active class to current page navigation (folder-based clean URLs)
-const setActiveNavLink = () => {
-  // Normalize any path to a trailing-slash form, dropping index.html
-  const norm = (p) => {
-    p = (p || '/').replace(/index\.html$/, '');
-    if (!p.endsWith('/')) p += '/';
-    return p;
-  };
-  const current = norm(window.location.pathname);
-  document.querySelectorAll('#nav-links a').forEach(link => {
-    let linkPath;
-    try { linkPath = norm(new URL(link.href).pathname); }
-    catch (e) { linkPath = norm(link.getAttribute('href')); }
-    link.classList.toggle('active', linkPath === current);
-  });
-};
-
-// Set active nav link on page load
-window.addEventListener('load', setActiveNavLink);
-
-// Adapt the contact page to the ?type= query param so each entry point
-// (Get a Quote, Notify Me, Start a Project, ...) feels purposeful instead of
-// dumping everyone onto an identical page. Also pre-selects the subject.
-const setContactContext = () => {
-  const form = document.getElementById('myForm');
-  if (!form) return;
-  const type = (new URLSearchParams(window.location.search).get('type') || '').toLowerCase();
-  const map = {
-    quote:       { heading: 'Request a quote',     intro: "Tell us about your project — scope, timeline, whatever you have — and we'll come back with an estimate.", subject: 'Request a quote' },
-    project:     { heading: 'Start a project',     intro: "Ready to build? Share what you have in mind and we'll figure out the best way to ship it.",                subject: 'Start a new project' },
-    notify:      { heading: 'Get product updates', intro: "Want to know when our products launch? Leave your details and we'll keep you posted.",                       subject: 'Product updates / waitlist' },
-    partnership: { heading: 'Partner with us',     intro: 'Interested in working together? Tell us about your institution or organisation.',                            subject: 'Partnership' },
-    internship:  { heading: 'Internship questions',intro: 'Have a question about our internship program? Ask away.',                                                    subject: 'Internship question' }
-  };
-  const ctx = map[type];
-  if (!ctx) return;
-  const heading = document.getElementById('contactHeading');
-  const intro = document.getElementById('contactIntro');
-  const subject = document.getElementById('contactSubject');
-  if (heading) heading.textContent = ctx.heading;
-  if (intro) intro.textContent = ctx.intro;
-  if (subject) subject.value = ctx.subject;
-};
-setContactContext();
-
-// Keep footer copyright year current automatically
-const setFooterYear = () => {
-  const year = new Date().getFullYear();
-  document.querySelectorAll('.footer-year').forEach(el => {
-    el.textContent = year;
-  });
-};
-setFooterYear();

@@ -15,7 +15,7 @@ See [STRUCTURE.md](STRUCTURE.md) for folder layout, conventions, and how to add 
 When adding new HTML pages, include the favicon in the `<head>` so it appears consistently:
 
 ```html
-<link rel="icon" href="assets/images/logo/DeepTrics.png" type="image/png">
+<link rel="icon" href="/assets/images/logo/favicon-32.png" type="image/png" sizes="32x32">
 ```
 
 You can also rely on `favicon.ico` in the project root—browsers request it automatically for any page.

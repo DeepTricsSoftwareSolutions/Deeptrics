@@ -1,112 +1,114 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Careers at DeepTrics. Join a software team that values craft, collaboration, and integrity — or apply to our free internship program.">
-  <link rel="icon" href="/assets/images/logo/DeepTrics.png" type="image/png">
-  <title>Careers - DeepTrics | Join Our Team</title>
-
-  <!-- Social / SEO -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Careers | DeepTrics</title>
+  <meta name="description" content="Careers at DeepTrics. Build software products that people use every day, with flexible hours, remote options and a team that values clarity.">
   <link rel="canonical" href="https://www.deeptrics.com/careers/">
+  <link rel="icon" href="/assets/images/logo/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="/assets/images/logo/apple-touch-icon.png">
+  <meta name="theme-color" content="#0B2A66">
+
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="DeepTrics">
-  <meta property="og:title" content="Careers - DeepTrics">
-  <meta property="og:description" content="Join a software team that values craft, collaboration, and integrity.">
+  <meta property="og:title" content="Careers | DeepTrics">
+  <meta property="og:description" content="Careers at DeepTrics. Build software products that people use every day, with flexible hours, remote options and a team that values clarity.">
   <meta property="og:url" content="https://www.deeptrics.com/careers/">
-  <meta property="og:image" content="https://www.deeptrics.com/assets/images/logo/DeepTrics.png">
+  <meta property="og:image" content="https://www.deeptrics.com/assets/images/logo/deeptrics-logo-light.png">
+  <meta property="og:image:width" content="735">
+  <meta property="og:image:height" content="379">
+  <meta property="og:image:alt" content="DeepTrics logo">
   <meta name="twitter:card" content="summary">
-  <meta name="twitter:title" content="Careers - DeepTrics">
-  <meta name="twitter:description" content="Join a software team that values craft, collaboration, and integrity.">
-  <meta name="twitter:image" content="https://www.deeptrics.com/assets/images/logo/DeepTrics.png">
+  <meta name="twitter:site" content="@DeepTrics">
+  <meta name="twitter:title" content="Careers | DeepTrics">
+  <meta name="twitter:description" content="Careers at DeepTrics. Build software products that people use every day, with flexible hours, remote options and a team that values clarity.">
+  <meta name="twitter:image" content="https://www.deeptrics.com/assets/images/logo/deeptrics-logo-light.png">
 
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" integrity="sha512-Evv84Mr4kqVGRNSgIGL/F/aIDqQb7xQ2vcrdIwxfjThSH8CSR7PBEakCr51Ck+w+/U6swU2Im1vVX0SVk9ABhg==" crossorigin="anonymous" referrerpolicy="no-referrer" />
-  <link rel="stylesheet" href="/assets/css/style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="/assets/css/style.css">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
-  <header>
+  <header class="site-header">
     <div class="container">
-      <div class="logo">
-        <a href="/">
-          <img src="/assets/images/logo/DeepTrics.png" alt="DeepTrics Logo">
-        </a>
-      </div>
-      <nav>
-        <ul id="nav-links">
+      <a class="brand" href="/">
+        <img src="/assets/images/logo/deeptrics-logo-light-sm.webp" alt="DeepTrics" width="124" height="64">
+      </a>
+      <nav class="site-nav" id="nav-links" aria-label="Main">
+        <ul class="nav-list">
           <li><a href="/">Home</a></li>
           <li><a href="/products/">Products</a></li>
           <li><a href="/services/">Services</a></li>
-          <li><a href="/about/">About</a></li>
-          <li><a href="/internships/">Internships</a></li>
-          <li><a href="/careers/">Careers</a></li>
-          <li><a href="/contact/">Contact</a></li>
+          <li><a href="/careers/" aria-current="page">Careers</a></li>
         </ul>
-        <button class="burger" type="button" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="nav-links" onclick="toggleMenu(this)">
-          <i class="fas fa-bars" aria-hidden="true"></i>
-        </button>
+        <div class="nav-cta"><a class="btn btn-primary" href="/contact/">Contact us</a></div>
       </nav>
+      <div class="header-actions">
+        <a class="btn btn-primary btn-sm header-contact" href="/contact/">Contact us</a>
+        <button class="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links">
+          <svg class="icon-open" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+          <svg class="icon-close" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+      </div>
     </div>
   </header>
 
   <main id="main">
-  <section id="careers" class="section home-section visible">
+  <section class="page-hero">
+    <img class="page-hero-map" src="/assets/images/world-map.svg" alt="" aria-hidden="true" width="1000" height="520" decoding="async">
     <div class="container">
-      <h3>Join Our Team</h3>
-      <p class="section-lead">We look for people who care about building great software and shipping work they're proud of. We offer flexible hours, remote options, and a team that values clarity and collaboration.</p>
-      <h3>Our Core Values</h3>
-      <div class="job-listings">
-        <div class="job">
-          <h4><i class="fa-solid fa-lightbulb" aria-hidden="true"></i> Innovation</h4>
-          <p>We keep learning and experimenting. We embrace new ideas and technologies to build solutions that last.</p>
-        </div>
-        <div class="job">
-          <h4><i class="fa-solid fa-people-group" aria-hidden="true"></i> Teamwork</h4>
-          <p>We grow together. Collaboration is at the heart of what we do — we thrive on diverse perspectives and shared ownership.</p>
-        </div>
-        <div class="job">
-          <h4><i class="fa-solid fa-shield-heart" aria-hidden="true"></i> Integrity</h4>
-          <p>We stay true to our values. We uphold transparency and trust in every decision, and do what's right — not what's easy.</p>
-        </div>
+      <span class="eyebrow">Careers</span>
+      <h1>Join our team</h1>
+      <p>We look for people who care about building great software and shipping work they're proud of. We offer flexible hours, remote options and a team that values clarity and collaboration.</p>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="values-title">
+    <div class="container">
+      <div class="section-intro">
+        <span class="eyebrow">How we work</span>
+        <h2 id="values-title">Our core values</h2>
+      </div>
+      <div class="card-grid">
+        <div class="card"><h3>Innovation</h3><p>We keep learning and experimenting. We embrace new ideas and technologies to build solutions that last.</p></div>
+        <div class="card"><h3>Teamwork</h3><p>We grow together. Collaboration is at the heart of what we do, and we thrive on diverse perspectives and shared ownership.</p></div>
+        <div class="card"><h3>Integrity</h3><p>We stay true to our values. We uphold transparency and trust in every decision, and do what's right, not what's easy.</p></div>
       </div>
     </div>
   </section>
 
-  <!-- Open roles -->
-  <section id="open-roles" class="section home-section home-section-alt">
+  <section class="section section--soft" id="open-roles" aria-labelledby="roles-title">
     <div class="container">
-      <h3>Open Roles</h3>
-      <p class="section-lead">We hire for full-time and part-time roles when we have openings. There are no open positions listed right now. If you'd like to be considered for future roles, <a href="/contact/">get in touch</a> and tell us about yourself.</p>
-    </div>
-  </section>
-
-  <!-- Free internship program -->
-  <section id="internship-roles" class="section home-section">
-    <div class="container">
-      <h3>Free Internship Program</h3>
-      <p class="section-lead">Our free internship and fellowship program is always open to students. You work on real projects — no fees, no fake work. Areas we offer include:</p>
-      <ul class="gains-list do-list">
-        <li><i class="fas fa-check-circle" aria-hidden="true"></i> Web Development (front-end, full stack)</li>
-        <li><i class="fas fa-check-circle" aria-hidden="true"></i> Backend &amp; APIs</li>
-        <li><i class="fas fa-check-circle" aria-hidden="true"></i> UI/UX Design</li>
-        <li><i class="fas fa-check-circle" aria-hidden="true"></i> Mobile Development</li>
-        <li><i class="fas fa-check-circle" aria-hidden="true"></i> DevOps &amp; Cloud</li>
-        <li><i class="fas fa-check-circle" aria-hidden="true"></i> Data &amp; Analytics</li>
-      </ul>
-      <div class="section-cta">
-        <a href="/internships/#apply" class="btn btn-primary">Apply for Free Internship</a>
+      <div class="section-intro">
+        <span class="eyebrow">Open roles</span>
+        <h2 id="roles-title">Current openings</h2>
+        <p>We hire for full-time and part-time roles when we have openings. There are no open positions listed right now. If you would like to be considered for future roles, email <a href="mailto:careers@deeptrics.com">careers@deeptrics.com</a> and tell us about yourself.</p>
       </div>
     </div>
   </section>
 
-  <!-- CTA BAND -->
-  <section class="cta-band">
+  <section class="section" id="internship-roles" aria-labelledby="intern-title">
     <div class="container">
-      <h3>Want to work with us?</h3>
-      <p>We're always glad to meet talented people. Reach out and introduce yourself.</p>
-      <div class="cta-buttons">
-        <a href="/contact/" class="btn btn-primary"><i class="fas fa-paper-plane" aria-hidden="true"></i> Get in Touch</a>
+      <div class="section-intro">
+        <span class="eyebrow">Internships</span>
+        <h2 id="intern-title">Free internship program</h2>
+        <p>Our free internship and fellowship program is always open to students. You work on real projects, with no fees and no busywork. Areas we offer include:</p>
       </div>
+      <ul class="check-list"><li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="10" r="8.25" stroke-width="1.5"/><path d="M6.5 10.2l2.3 2.3 4.7-4.9"/></svg><span>Web development (front end, full stack)</span></li><li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="10" r="8.25" stroke-width="1.5"/><path d="M6.5 10.2l2.3 2.3 4.7-4.9"/></svg><span>Backend and APIs</span></li><li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="10" r="8.25" stroke-width="1.5"/><path d="M6.5 10.2l2.3 2.3 4.7-4.9"/></svg><span>UI and UX design</span></li><li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="10" r="8.25" stroke-width="1.5"/><path d="M6.5 10.2l2.3 2.3 4.7-4.9"/></svg><span>Mobile development</span></li><li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="10" r="8.25" stroke-width="1.5"/><path d="M6.5 10.2l2.3 2.3 4.7-4.9"/></svg><span>DevOps and cloud</span></li><li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="10" r="8.25" stroke-width="1.5"/><path d="M6.5 10.2l2.3 2.3 4.7-4.9"/></svg><span>Data and analytics</span></li></ul>
+      <div class="section-actions"><a class="btn btn-primary" href="/internships/#apply">Apply for a free internship</a></div>
+    </div>
+  </section>
+
+  <section class="cta-band" aria-labelledby="cta-title">
+    <div class="container">
+      <div>
+        <h2 id="cta-title">Want to work with us?</h2>
+        <p>We're always glad to meet talented people. Reach out and introduce yourself.</p>
+      </div>
+      <a class="btn btn-primary" href="mailto:careers@deeptrics.com">Email careers@deeptrics.com</a>
     </div>
   </section>
   </main>
@@ -115,41 +117,47 @@
     <div class="container">
       <div class="footer-main">
         <div class="footer-brand">
-          <a href="/" class="footer-logo-link">
-            <img src="/assets/images/logo/DeepTrics.png" alt="DeepTrics">
+          <a href="/" aria-label="DeepTrics home">
+            <img src="/assets/images/logo/deeptrics-logo-dark-sm.webp" alt="DeepTrics" width="124" height="64" loading="lazy">
           </a>
-          <p class="footer-tagline">We turn ideas into reliable, scalable software &mdash; web, mobile, AI, and cloud products that move your business forward.</p>
-          <a class="footer-cta" href="/contact/?type=project">Start a project <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
-          <div class="footer-social">
-            <a href="https://www.facebook.com/profile.php?id=61574914719300" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><i class="fa-brands fa-facebook" aria-hidden="true"></i></a>
-            <a href="https://www.instagram.com/deeptrics_" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><i class="fab fa-instagram" aria-hidden="true"></i></a>
-            <a href="https://x.com/DeepTrics" target="_blank" rel="noopener noreferrer" aria-label="Twitter / X"><i class="fa-brands fa-x-twitter" aria-hidden="true"></i></a>
-            <a href="https://www.linkedin.com/in/deeptrics-software-solutions-523428359" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i class="fa-brands fa-linkedin" aria-hidden="true"></i></a>
-          </div>
+          <p>Software products and engineering services, built for the long term.</p>
+          <p class="footer-email"><a href="mailto:contact@deeptrics.com">contact@deeptrics.com</a></p>
         </div>
-        <nav class="footer-col" aria-label="Company">
-          <h4>Company</h4>
-          <a href="/about/">About</a>
-          <a href="/careers/">Careers</a>
-          <a href="/internships/">Internships</a>
-          <a href="/college-partnership/">For Colleges</a>
+        <nav class="footer-col" aria-labelledby="footer-products">
+          <h2 id="footer-products">Products</h2>
+          <ul>
+            <li><a href="/products/#eticketsgo">ETicketsGo</a></li>
+            <li><a href="/products/#saaradhigo">SaaradhiGo</a></li>
+            <li><a href="/products/#bhojango">BhojanGo</a></li>
+            <li><a href="/products/#nivasgo">NivasGo</a></li>
+          </ul>
         </nav>
-        <nav class="footer-col" aria-label="Services">
-          <h4>Services</h4>
-          <a href="/services/#web-development">Web Development</a>
-          <a href="/services/#mobile">Mobile Apps</a>
-          <a href="/services/#ai">AI &amp; ML</a>
-          <a href="/services/">All Services</a>
+        <nav class="footer-col" aria-labelledby="footer-company">
+          <h2 id="footer-company">Company</h2>
+          <ul>
+            <li><a href="/about/">About</a></li>
+            <li><a href="/">Home</a></li>
+            <li><a href="/services/">Services</a></li>
+            <li><a href="/careers/">Careers</a></li>
+            <li><a href="/internships/">Internships</a></li>
+          </ul>
         </nav>
-        <nav class="footer-col" aria-label="Explore">
-          <h4>Explore</h4>
-          <a href="/products/">Products</a>
-          <a href="/contact/">Contact</a>
-          <a href="/contact/?type=quote">Get a Quote</a>
+        <nav class="footer-col" aria-labelledby="footer-connect">
+          <h2 id="footer-connect">Connect</h2>
+          <ul>
+            <li><a href="/contact/">Contact us</a></li>
+            <li><a href="https://www.linkedin.com/in/deeptrics-software-solutions-523428359" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+            <li><a href="https://x.com/DeepTrics" target="_blank" rel="noopener noreferrer">X</a></li>
+            <li><a href="https://www.instagram.com/deeptrics_" target="_blank" rel="noopener noreferrer">Instagram</a></li>
+          </ul>
         </nav>
       </div>
       <div class="footer-bottom">
-        <p class="footer-copyright">&copy; <span class="footer-year">2026</span> DeepTrics. All rights reserved.</p>
+        <p>&copy; <span class="footer-year">2026</span> <span data-legal-entity>DeepTrics LLC</span>. All rights reserved.</p>
+        <div class="footer-legal">
+          <a href="/privacy/">Privacy policy</a>
+          <a href="/terms/">Terms of use</a>
+        </div>
       </div>
     </div>
   </footer>
