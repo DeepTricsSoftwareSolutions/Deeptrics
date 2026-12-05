@@ -402,6 +402,7 @@ strong { color: var(--ink); font-weight: 600; }
 /* ---------- Contact page ---------- */
 .contact-grid { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: 48px 72px; align-items: start; }
 @media (max-width: 899.98px) { .contact-grid { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 699.98px) { .contact-grid > .form-card { order: -1; } }
 .who-list li { padding: 20px 0; border-bottom: 1px solid var(--line); }
 .who-list li:first-child { border-top: 1px solid var(--line); }
 .who-list h3 { font-size: 18px; }
