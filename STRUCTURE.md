@@ -32,23 +32,24 @@ Deeptrics/
 ├── internships/index.html        # → /internships/  (overview + roles + embedded apply form)
 ├── careers/index.html            # → /careers/
 ├── college-partnership/index.html# → /college-partnership/
-├── contact/index.html            # → /contact/  (context-aware via ?type=, Google Sheets)
-├── web-development/index.html     # → /web-development/  (service detail)
-├── AI-solutions/index.html        # → /AI-solutions/   (service detail)
-├── Mobile-app/index.html          # → /Mobile-app/     (service detail)
+├── contact/index.html            # → /contact/  (context-aware via ?topic=, Google Sheets)
+├── privacy/index.html            # → /privacy/  (privacy policy)
+├── terms/index.html              # → /terms/    (terms of use)
+├── web-development/index.html     # redirect → /services/ (retired detail page)
+├── AI-solutions/index.html        # redirect → /services/ (retired detail page)
+├── Mobile-app/index.html          # redirect → /services/ (retired detail page)
 │
 ├── assets/
 │   ├── css/
-│   │   ├── style.css       # Main stylesheet (imports variables)
-│   │   └── variables.css   # Design tokens (colors, etc.)
+│   │   └── style.css       # The only stylesheet (design tokens at the top)
 │   ├── js/
 │   │   ├── main.js         # Global (nav, contact form, apply form, footer year, honeypot)
 │   │   └── modules/
 │   │       └── apply-form-payload.js  # Apply form → Google Sheets payload
 │   └── images/
-│       ├── logo/
-│       ├── background/
-│       └── ...
+│       ├── logo/           # deeptrics-logo-light/dark (+ -sm.webp for header/footer), favicons
+│       ├── products/       # product screenshots: <slug>-d.webp (1280x800), <slug>-m.webp (phone)
+│       └── world-map.svg   # hero map (Natural Earth, public domain)
 │
 ├── docs/
 │   └── GOOGLE_SHEETS_SETUP.md
@@ -69,17 +70,32 @@ Deeptrics/
 
 ## Navigation
 
-All pages share one header/footer. Primary nav:
-`Home · Products · Services · About · Internships · Careers · Contact`
-(College Partnership is linked from the footer.) The active link is set
-automatically by `setActiveNavLink()` in `main.js` based on the filename.
+All pages share one header/footer (no build step, so the markup is repeated in
+each page). Primary nav: `Home · Products · Services · Careers` plus a
+"Contact us" button. The current page's nav link carries `aria-current="page"`
+in the HTML. Below 980px the nav collapses into a menu button (Escape closes it).
+
+About, For Colleges, Internships, Privacy and Terms use the same header,
+footer and page hero band. The footer Company column lists About first; the
+footer bottom links to `/privacy/` and `/terms/`.
+
+The old service detail pages (`/web-development/`, `/AI-solutions/`,
+`/Mobile-app/`) are now small redirect pages to `/services/` (canonical link,
+meta refresh, `noindex`) and are not in the sitemap.
+
+## Footer legal entity
+
+The footer shows "DeepTrics Software Solutions Pvt. Ltd." to visitors in India
+and "DeepTrics LLC" to everyone else. Both names live in `SITE_CONFIG` at the
+top of `main.js`. GitHub Pages has no edge layer or geo header, so the HTML
+ships "DeepTrics LLC" and `main.js` switches it when the browser time zone is
+`Asia/Kolkata` / `Asia/Calcutta`. Client-side, so CDN caching is safe.
 
 ## Key Paths
 
 | Path | Purpose |
 |------|---------|
-| `/assets/css/style.css` | Main stylesheet (all pages) |
-| `/assets/css/variables.css` | Design tokens (imported by style.css) |
+| `/assets/css/style.css` | The only stylesheet (all pages, tokens at the top) |
 | `/assets/js/main.js` | Nav toggle (accessible), contact form, apply form, footer year, honeypot, contact `?type=` context |
 | `/assets/js/modules/apply-form-payload.js` | Builds payload for the Apply form → Google Sheets |
 | `internships/index.html` | Single internships page; the application form is embedded here (`/internships/#apply`) |
@@ -87,8 +103,9 @@ automatically by `setActiveNavLink()` in `main.js` based on the filename.
 ## Forms (Google Apps Script + Sheets)
 
 - **Contact** (`#myForm` on `/contact/`) → `CONTACT_FORM_SCRIPT_URL` in `main.js`.
-  The page is **context-aware**: a `?type=` query (quote/project/notify/partnership/
-  internship) sets the heading, intro, and pre-selects the "What's this about?" subject.
+  A `?topic=` query (general/quote/project/updates/partnership/internship) pre-selects
+  the "What is this about?" subject; the older `?type=` still works. Fields are
+  validated inline with accessible error messages.
 - **Apply** (`#globalApplicationForm` on `/internships/`) → Apps Script URL in `main.js`,
   payload built by `apply-form-payload.js` (loaded **before** `main.js`).
 - Both use `mode: 'no-cors'`, which returns an opaque response — the success
@@ -99,11 +116,11 @@ automatically by `setActiveNavLink()` in `main.js` based on the filename.
 
 ## Products
 
-`products.html` and the Products section on `index.html` feature three products,
-all currently **"Coming soon"**: **SaaradhiGo** (ride-hailing), **BhojanGo**
-(food delivery), and **Data Migration & Analysis Expert**. Update the status
-badges (`.product-badge soon|beta|live`) and the "Notify me" links as each one
-launches.
+`/products/` shows four panels, each with `id` = product slug (`eticketsgo`,
+`saaradhigo`, `bhojango`, `nivasgo`), which the Home tiles and footer link to.
+Status pills: `.pill--live`, `.pill--soon`, `.pill--dev`. Product logos are
+inline SVG + Google Fonts (Bricolage Grotesque, Cinzel, Familjen Grotesk,
+Instrument Sans), loaded only on Home and Products.
 
 ## Naming Conventions
 
