@@ -400,9 +400,14 @@ strong { color: var(--ink); font-weight: 600; }
 @media (max-width: 599.98px) { .trust-grid { grid-template-columns: minmax(0, 1fr); gap: 24px; } }
 
 /* ---------- Contact page ---------- */
-.contact-grid { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: 48px 72px; align-items: start; }
-@media (max-width: 899.98px) { .contact-grid { grid-template-columns: minmax(0, 1fr); } }
-@media (max-width: 699.98px) { .contact-grid > .form-card { order: -1; } }
+/* Form comes first in the HTML; at 700px and wider it sits in the right column */
+.contact-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 48px; align-items: start; }
+@media (min-width: 700px) {
+  .contact-grid { grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: 48px 40px; }
+  .contact-grid > .form-card { grid-column: 2; grid-row: 1; }
+  .contact-grid > .contact-aside { grid-column: 1; grid-row: 1; }
+}
+@media (min-width: 1024px) { .contact-grid { column-gap: 72px; } }
 .who-list li { padding: 20px 0; border-bottom: 1px solid var(--line); }
 .who-list li:first-child { border-top: 1px solid var(--line); }
 .who-list h3 { font-size: 18px; }
