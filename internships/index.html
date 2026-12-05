@@ -155,6 +155,7 @@
         <h2 id="process-title">Application process</h2>
       </div>
           <ul class="check-list"><li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="10" r="8.25" stroke-width="1.5"/><path d="M6.5 10.2l2.3 2.3 4.7-4.9"/></svg><span>We review your application and reply within a few days to a couple of weeks.</span></li><li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="10" r="8.25" stroke-width="1.5"/><path d="M6.5 10.2l2.3 2.3 4.7-4.9"/></svg><span>A short screening may include a brief conversation about your goals and availability.</span></li><li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="10" r="8.25" stroke-width="1.5"/><path d="M6.5 10.2l2.3 2.3 4.7-4.9"/></svg><span>We care more about attitude and willingness to learn than prior experience. If you're serious about building real skills, say so in your application.</span></li></ul>
+          <p class="lead">Questions before you apply? Email <a href="mailto:careers@deeptrics.com">careers@deeptrics.com</a>.</p>
           <p class="lead">From a college or university? See our <a href="/college-partnership/">partnership program for colleges</a>.</p>
         </div>
       </div>
@@ -167,284 +168,285 @@
         <span class="eyebrow">Apply</span>
         <h2 id="apply-title">Apply for an internship or fellowship</h2>
         <p>One form, open to students worldwide, with no fees. We value curiosity, responsibility and willingness to learn more than prior experience.</p>
+        <p>Questions about the program or your application? Email <a href="mailto:careers@deeptrics.com">careers@deeptrics.com</a>.</p>
       </div>
       <div class="form-card">
         <div id="applyStatus" class="form-status" role="status" aria-live="polite"></div>
         <div id="applyFormWrapper">
           <form id="globalApplicationForm" class="apply-form" action="#" method="post">
 
-              <!-- Honeypot: hidden from people, attractive to bots. Leave empty. -->
-              <div class="hp-field" aria-hidden="true">
-                <label>Leave this field empty
-                  <input type="text" name="website" tabindex="-1" autocomplete="off">
-                </label>
-              </div>
+                <!-- Honeypot: hidden from people, attractive to bots. Leave empty. -->
+                <div class="hp-field" aria-hidden="true">
+                  <label>Leave this field empty
+                    <input type="text" name="website" tabindex="-1" autocomplete="off">
+                  </label>
+                </div>
 
-              <fieldset class="form-section">
-                <legend><span class="legend-num">1</span> Basic Information</legend>
+                <fieldset class="form-section">
+                  <legend><span class="legend-num">1</span> Basic Information</legend>
 
-                <div class="name-row form-row">
+                  <div class="name-row form-row">
+                    <div class="form-group">
+                      <label for="firstName">First Name <span class="required" aria-hidden="true">*</span></label>
+                      <input type="text" id="firstName" name="firstName" placeholder="Given name" required autocomplete="given-name">
+                    </div>
+                    <div class="form-group">
+                      <label for="middleName">Middle Name <span class="optional">(optional)</span></label>
+                      <input type="text" id="middleName" name="middleName" placeholder="Middle name if any" autocomplete="additional-name">
+                    </div>
+                    <div class="form-group">
+                      <label for="lastName">Last Name <span class="required" aria-hidden="true">*</span></label>
+                      <input type="text" id="lastName" name="lastName" placeholder="Family name / Surname" required autocomplete="family-name">
+                    </div>
+                  </div>
+
                   <div class="form-group">
-                    <label for="firstName">First Name <span class="required" aria-hidden="true">*</span></label>
-                    <input type="text" id="firstName" name="firstName" placeholder="Given name" required autocomplete="given-name">
+                    <label for="email">Email Address <span class="required" aria-hidden="true">*</span></label>
+                    <input type="email" id="email" name="email" placeholder="your.email@example.com" required autocomplete="email">
                   </div>
+
                   <div class="form-group">
-                    <label for="middleName">Middle Name <span class="optional">(optional)</span></label>
-                    <input type="text" id="middleName" name="middleName" placeholder="Middle name if any" autocomplete="additional-name">
+                    <label for="country">Country of Residence <span class="required" aria-hidden="true">*</span></label>
+                    <select id="country" name="country" required aria-describedby="country-helper">
+                      <option value="">Select country</option>
+                      <option value="AF">Afghanistan</option>
+                      <option value="AL">Albania</option>
+                      <option value="DZ">Algeria</option>
+                      <option value="AR">Argentina</option>
+                      <option value="AU">Australia</option>
+                      <option value="AT">Austria</option>
+                      <option value="BD">Bangladesh</option>
+                      <option value="BE">Belgium</option>
+                      <option value="BR">Brazil</option>
+                      <option value="CA">Canada</option>
+                      <option value="CN">China</option>
+                      <option value="FR">France</option>
+                      <option value="DE">Germany</option>
+                      <option value="IN">India</option>
+                      <option value="IE">Ireland</option>
+                      <option value="IT">Italy</option>
+                      <option value="JP">Japan</option>
+                      <option value="MY">Malaysia</option>
+                      <option value="MX">Mexico</option>
+                      <option value="NL">Netherlands</option>
+                      <option value="NG">Nigeria</option>
+                      <option value="PK">Pakistan</option>
+                      <option value="PH">Philippines</option>
+                      <option value="SG">Singapore</option>
+                      <option value="ZA">South Africa</option>
+                      <option value="KR">South Korea</option>
+                      <option value="ES">Spain</option>
+                      <option value="LK">Sri Lanka</option>
+                      <option value="AE">United Arab Emirates</option>
+                      <option value="GB">United Kingdom</option>
+                      <option value="US">United States</option>
+                      <option value="OTHER">Other</option>
+                    </select>
+                    <span id="country-helper" class="helper-text">Where you currently live</span>
                   </div>
+
                   <div class="form-group">
-                    <label for="lastName">Last Name <span class="required" aria-hidden="true">*</span></label>
-                    <input type="text" id="lastName" name="lastName" placeholder="Family name / Surname" required autocomplete="family-name">
+                    <label for="timezone">Time Zone <span class="required" aria-hidden="true">*</span></label>
+                    <select id="timezone" name="timezone" required aria-describedby="timezone-helper">
+                      <option value="">Select time zone</option>
+                      <optgroup label="Americas">
+                        <option value="UTC-8">UTC-8 (Pacific – PST/PDT)</option>
+                        <option value="UTC-7">UTC-7 (Mountain – MST/MDT)</option>
+                        <option value="UTC-6">UTC-6 (Central – CST/CDT)</option>
+                        <option value="UTC-5">UTC-5 (Eastern – EST/EDT)</option>
+                        <option value="UTC-4">UTC-4 (Atlantic)</option>
+                        <option value="UTC-3">UTC-3 (Brazil, Argentina)</option>
+                      </optgroup>
+                      <optgroup label="Europe &amp; Africa">
+                        <option value="UTC+0">UTC+0 (UK, GMT)</option>
+                        <option value="UTC+1">UTC+1 (Central Europe – CET)</option>
+                        <option value="UTC+2">UTC+2 (Eastern Europe, South Africa)</option>
+                        <option value="UTC+3">UTC+3 (Moscow, East Africa)</option>
+                      </optgroup>
+                      <optgroup label="Asia &amp; Oceania">
+                        <option value="UTC+4">UTC+4 (Dubai, Gulf)</option>
+                        <option value="UTC+5:30">UTC+5:30 (India – IST)</option>
+                        <option value="UTC+7">UTC+7 (Thailand, Vietnam)</option>
+                        <option value="UTC+8">UTC+8 (Singapore, China, Perth)</option>
+                        <option value="UTC+9">UTC+9 (Japan, Korea)</option>
+                        <option value="UTC+10">UTC+10 (Australia East)</option>
+                      </optgroup>
+                      <option value="OTHER_TZ">Other</option>
+                    </select>
+                    <span id="timezone-helper" class="helper-text">Used for scheduling</span>
                   </div>
-                </div>
 
-                <div class="form-group">
-                  <label for="email">Email Address <span class="required" aria-hidden="true">*</span></label>
-                  <input type="email" id="email" name="email" placeholder="your.email@example.com" required autocomplete="email">
-                </div>
-
-                <div class="form-group">
-                  <label for="country">Country of Residence <span class="required" aria-hidden="true">*</span></label>
-                  <select id="country" name="country" required aria-describedby="country-helper">
-                    <option value="">Select country</option>
-                    <option value="AF">Afghanistan</option>
-                    <option value="AL">Albania</option>
-                    <option value="DZ">Algeria</option>
-                    <option value="AR">Argentina</option>
-                    <option value="AU">Australia</option>
-                    <option value="AT">Austria</option>
-                    <option value="BD">Bangladesh</option>
-                    <option value="BE">Belgium</option>
-                    <option value="BR">Brazil</option>
-                    <option value="CA">Canada</option>
-                    <option value="CN">China</option>
-                    <option value="FR">France</option>
-                    <option value="DE">Germany</option>
-                    <option value="IN">India</option>
-                    <option value="IE">Ireland</option>
-                    <option value="IT">Italy</option>
-                    <option value="JP">Japan</option>
-                    <option value="MY">Malaysia</option>
-                    <option value="MX">Mexico</option>
-                    <option value="NL">Netherlands</option>
-                    <option value="NG">Nigeria</option>
-                    <option value="PK">Pakistan</option>
-                    <option value="PH">Philippines</option>
-                    <option value="SG">Singapore</option>
-                    <option value="ZA">South Africa</option>
-                    <option value="KR">South Korea</option>
-                    <option value="ES">Spain</option>
-                    <option value="LK">Sri Lanka</option>
-                    <option value="AE">United Arab Emirates</option>
-                    <option value="GB">United Kingdom</option>
-                    <option value="US">United States</option>
-                    <option value="OTHER">Other</option>
-                  </select>
-                  <span id="country-helper" class="helper-text">Where you currently live</span>
-                </div>
-
-                <div class="form-group">
-                  <label for="timezone">Time Zone <span class="required" aria-hidden="true">*</span></label>
-                  <select id="timezone" name="timezone" required aria-describedby="timezone-helper">
-                    <option value="">Select time zone</option>
-                    <optgroup label="Americas">
-                      <option value="UTC-8">UTC-8 (Pacific – PST/PDT)</option>
-                      <option value="UTC-7">UTC-7 (Mountain – MST/MDT)</option>
-                      <option value="UTC-6">UTC-6 (Central – CST/CDT)</option>
-                      <option value="UTC-5">UTC-5 (Eastern – EST/EDT)</option>
-                      <option value="UTC-4">UTC-4 (Atlantic)</option>
-                      <option value="UTC-3">UTC-3 (Brazil, Argentina)</option>
-                    </optgroup>
-                    <optgroup label="Europe &amp; Africa">
-                      <option value="UTC+0">UTC+0 (UK, GMT)</option>
-                      <option value="UTC+1">UTC+1 (Central Europe – CET)</option>
-                      <option value="UTC+2">UTC+2 (Eastern Europe, South Africa)</option>
-                      <option value="UTC+3">UTC+3 (Moscow, East Africa)</option>
-                    </optgroup>
-                    <optgroup label="Asia &amp; Oceania">
-                      <option value="UTC+4">UTC+4 (Dubai, Gulf)</option>
-                      <option value="UTC+5:30">UTC+5:30 (India – IST)</option>
-                      <option value="UTC+7">UTC+7 (Thailand, Vietnam)</option>
-                      <option value="UTC+8">UTC+8 (Singapore, China, Perth)</option>
-                      <option value="UTC+9">UTC+9 (Japan, Korea)</option>
-                      <option value="UTC+10">UTC+10 (Australia East)</option>
-                    </optgroup>
-                    <option value="OTHER_TZ">Other</option>
-                  </select>
-                  <span id="timezone-helper" class="helper-text">Used for scheduling</span>
-                </div>
-
-                <div class="form-group">
-                  <label for="phone">Phone / WhatsApp <span class="optional">(optional)</span></label>
-                  <input type="tel" id="phone" name="phone" placeholder="e.g. +1 234 567 8900" autocomplete="tel">
-                </div>
-
-                <div class="form-group">
-                  <label for="institution">College / University / Institution <span class="required" aria-hidden="true">*</span></label>
-                  <input type="text" id="institution" name="institution" placeholder="Name of your institution" required>
-                </div>
-
-                <div class="form-group">
-                  <label for="degree">Degree / Program <span class="required" aria-hidden="true">*</span></label>
-                  <input type="text" id="degree" name="degree" placeholder="e.g. Computer Science, B.Tech" required>
-                </div>
-
-                <div class="form-group">
-                  <label for="currentStatus">Current Year or Status <span class="required" aria-hidden="true">*</span></label>
-                  <select id="currentStatus" name="currentStatus" required>
-                    <option value="">Select</option>
-                    <option value="Undergraduate">Undergraduate</option>
-                    <option value="Graduate">Graduate</option>
-                    <option value="Final Year">Final Year</option>
-                    <option value="Recent Graduate">Recent Graduate</option>
-                    <option value="Other">Other</option>
-                  </select>
-                </div>
-              </fieldset>
-
-              <fieldset class="form-section">
-                <legend><span class="legend-num">2</span> Program &amp; Role Selection</legend>
-
-                <div class="form-group">
-                  <label for="programType">Program Type <span class="required" aria-hidden="true">*</span></label>
-                  <select id="programType" name="programType" required>
-                    <option value="">Select</option>
-                    <option value="Internship">Internship</option>
-                    <option value="Fellowship">Fellowship</option>
-                    <option value="Not sure yet">Not sure yet</option>
-                  </select>
-                </div>
-
-                <div class="form-group">
-                  <label for="preferredRole">Preferred Role / Area <span class="required" aria-hidden="true">*</span></label>
-                  <select id="preferredRole" name="preferredRole" required>
-                    <option value="">Select</option>
-                    <option value="Frontend">Frontend</option>
-                    <option value="Full Stack">Full Stack</option>
-                    <option value="Backend">Backend</option>
-                    <option value="UI/UX">UI/UX</option>
-                    <option value="Data / Analytics">Data / Analytics</option>
-                    <option value="DevOps / Cloud">DevOps / Cloud</option>
-                    <option value="Mobile">Mobile</option>
-                    <option value="Research / Exploration">Research / Exploration</option>
-                    <option value="Not sure yet">Not sure yet</option>
-                  </select>
-                </div>
-
-                <div class="form-group">
-                  <label for="whyInterested">Why are you interested in this program? <span class="required" aria-hidden="true">*</span></label>
-                  <textarea id="whyInterested" name="whyInterested" rows="4" placeholder="A few lines about your motivation." required></textarea>
-                </div>
-              </fieldset>
-
-              <fieldset class="form-section">
-                <legend><span class="legend-num">3</span> Experience &amp; Background <span class="optional">(optional)</span></legend>
-
-                <div class="form-group">
-                  <label>Have you worked on any projects before?</label>
-                  <div class="radio-group">
-                    <label class="radio-label">
-                      <input type="radio" name="hasProjects" value="Yes" id="hasProjectsYes">
-                      <span>Yes</span>
-                    </label>
-                    <label class="radio-label">
-                      <input type="radio" name="hasProjects" value="No" id="hasProjectsNo">
-                      <span>No</span>
-                    </label>
+                  <div class="form-group">
+                    <label for="phone">Phone / WhatsApp <span class="optional">(optional)</span></label>
+                    <input type="tel" id="phone" name="phone" placeholder="e.g. +1 234 567 8900" autocomplete="tel">
                   </div>
-                </div>
 
-                <div class="form-group">
-                  <label for="portfolioLink">GitHub / Portfolio / Project link <span class="optional">(optional)</span></label>
-                  <input type="url" id="portfolioLink" name="portfolioLink" placeholder="https://github.com/yourprofile">
-                </div>
+                  <div class="form-group">
+                    <label for="institution">College / University / Institution <span class="required" aria-hidden="true">*</span></label>
+                    <input type="text" id="institution" name="institution" placeholder="Name of your institution" required>
+                  </div>
 
-                <div class="form-group">
-                  <label for="hopeToLearn">What do you hope to learn or gain from this program?</label>
-                  <textarea id="hopeToLearn" name="hopeToLearn" rows="3" placeholder="Skills or goals you have in mind."></textarea>
-                </div>
-              </fieldset>
+                  <div class="form-group">
+                    <label for="degree">Degree / Program <span class="required" aria-hidden="true">*</span></label>
+                    <input type="text" id="degree" name="degree" placeholder="e.g. Computer Science, B.Tech" required>
+                  </div>
 
-              <fieldset class="form-section">
-                <legend><span class="legend-num">4</span> Availability &amp; Commitment</legend>
+                  <div class="form-group">
+                    <label for="currentStatus">Current Year or Status <span class="required" aria-hidden="true">*</span></label>
+                    <select id="currentStatus" name="currentStatus" required>
+                      <option value="">Select</option>
+                      <option value="Undergraduate">Undergraduate</option>
+                      <option value="Graduate">Graduate</option>
+                      <option value="Final Year">Final Year</option>
+                      <option value="Recent Graduate">Recent Graduate</option>
+                      <option value="Other">Other</option>
+                    </select>
+                  </div>
+                </fieldset>
 
-                <div class="form-group">
-                  <label for="weeklyHours">Weekly time availability <span class="required" aria-hidden="true">*</span></label>
-                  <select id="weeklyHours" name="weeklyHours" required>
-                    <option value="">Select</option>
-                    <option value="< 5 hours">&lt; 5 hours</option>
-                    <option value="5–10 hours">5–10 hours</option>
-                    <option value="10–20 hours">10–20 hours</option>
-                    <option value="20+ hours">20+ hours</option>
-                  </select>
-                </div>
+                <fieldset class="form-section">
+                  <legend><span class="legend-num">2</span> Program &amp; Role Selection</legend>
 
-                <div class="form-group">
-                  <label for="workingMode">Preferred working mode <span class="required" aria-hidden="true">*</span></label>
-                  <select id="workingMode" name="workingMode" required>
-                    <option value="">Select</option>
-                    <option value="Remote">Remote</option>
-                    <option value="Hybrid">Hybrid (if applicable)</option>
-                    <option value="Flexible">Flexible</option>
-                  </select>
-                </div>
+                  <div class="form-group">
+                    <label for="programType">Program Type <span class="required" aria-hidden="true">*</span></label>
+                    <select id="programType" name="programType" required>
+                      <option value="">Select</option>
+                      <option value="Internship">Internship</option>
+                      <option value="Fellowship">Fellowship</option>
+                      <option value="Not sure yet">Not sure yet</option>
+                    </select>
+                  </div>
 
-                <div class="form-group">
-                  <label>Comfortable working with distributed teams across time zones? <span class="required" aria-hidden="true">*</span></label>
-                  <div class="radio-group">
-                    <label class="radio-label">
-                      <input type="radio" name="comfortableTimezones" value="Yes" id="tzYes" required>
-                      <span>Yes</span>
-                    </label>
-                    <label class="radio-label">
-                      <input type="radio" name="comfortableTimezones" value="No" id="tzNo">
-                      <span>No</span>
+                  <div class="form-group">
+                    <label for="preferredRole">Preferred Role / Area <span class="required" aria-hidden="true">*</span></label>
+                    <select id="preferredRole" name="preferredRole" required>
+                      <option value="">Select</option>
+                      <option value="Frontend">Frontend</option>
+                      <option value="Full Stack">Full Stack</option>
+                      <option value="Backend">Backend</option>
+                      <option value="UI/UX">UI/UX</option>
+                      <option value="Data / Analytics">Data / Analytics</option>
+                      <option value="DevOps / Cloud">DevOps / Cloud</option>
+                      <option value="Mobile">Mobile</option>
+                      <option value="Research / Exploration">Research / Exploration</option>
+                      <option value="Not sure yet">Not sure yet</option>
+                    </select>
+                  </div>
+
+                  <div class="form-group">
+                    <label for="whyInterested">Why are you interested in this program? <span class="required" aria-hidden="true">*</span></label>
+                    <textarea id="whyInterested" name="whyInterested" rows="4" placeholder="A few lines about your motivation." required></textarea>
+                  </div>
+                </fieldset>
+
+                <fieldset class="form-section">
+                  <legend><span class="legend-num">3</span> Experience &amp; Background <span class="optional">(optional)</span></legend>
+
+                  <div class="form-group">
+                    <label>Have you worked on any projects before?</label>
+                    <div class="radio-group">
+                      <label class="radio-label">
+                        <input type="radio" name="hasProjects" value="Yes" id="hasProjectsYes">
+                        <span>Yes</span>
+                      </label>
+                      <label class="radio-label">
+                        <input type="radio" name="hasProjects" value="No" id="hasProjectsNo">
+                        <span>No</span>
+                      </label>
+                    </div>
+                  </div>
+
+                  <div class="form-group">
+                    <label for="portfolioLink">GitHub / Portfolio / Project link <span class="optional">(optional)</span></label>
+                    <input type="url" id="portfolioLink" name="portfolioLink" placeholder="https://github.com/yourprofile">
+                  </div>
+
+                  <div class="form-group">
+                    <label for="hopeToLearn">What do you hope to learn or gain from this program?</label>
+                    <textarea id="hopeToLearn" name="hopeToLearn" rows="3" placeholder="Skills or goals you have in mind."></textarea>
+                  </div>
+                </fieldset>
+
+                <fieldset class="form-section">
+                  <legend><span class="legend-num">4</span> Availability &amp; Commitment</legend>
+
+                  <div class="form-group">
+                    <label for="weeklyHours">Weekly time availability <span class="required" aria-hidden="true">*</span></label>
+                    <select id="weeklyHours" name="weeklyHours" required>
+                      <option value="">Select</option>
+                      <option value="< 5 hours">&lt; 5 hours</option>
+                      <option value="5–10 hours">5–10 hours</option>
+                      <option value="10–20 hours">10–20 hours</option>
+                      <option value="20+ hours">20+ hours</option>
+                    </select>
+                  </div>
+
+                  <div class="form-group">
+                    <label for="workingMode">Preferred working mode <span class="required" aria-hidden="true">*</span></label>
+                    <select id="workingMode" name="workingMode" required>
+                      <option value="">Select</option>
+                      <option value="Remote">Remote</option>
+                      <option value="Hybrid">Hybrid (if applicable)</option>
+                      <option value="Flexible">Flexible</option>
+                    </select>
+                  </div>
+
+                  <div class="form-group">
+                    <label>Comfortable working with distributed teams across time zones? <span class="required" aria-hidden="true">*</span></label>
+                    <div class="radio-group">
+                      <label class="radio-label">
+                        <input type="radio" name="comfortableTimezones" value="Yes" id="tzYes" required>
+                        <span>Yes</span>
+                      </label>
+                      <label class="radio-label">
+                        <input type="radio" name="comfortableTimezones" value="No" id="tzNo">
+                        <span>No</span>
+                      </label>
+                    </div>
+                  </div>
+                </fieldset>
+
+                <fieldset class="form-section">
+                  <legend><span class="legend-num">5</span> Expectation &amp; Ethics Check <span class="required" aria-hidden="true">*</span></legend>
+                  <p class="helper-text">All boxes must be checked.</p>
+
+                  <div class="form-group checkbox-group">
+                    <label class="checkbox-label">
+                      <input type="checkbox" name="expectFreeRealWork" value="yes" required>
+                      <span>I understand this is a <strong>free</strong> program with <strong>real work</strong>.</span>
                     </label>
                   </div>
-                </div>
-              </fieldset>
+                  <div class="form-group checkbox-group">
+                    <label class="checkbox-label">
+                      <input type="checkbox" name="expectNotCertificateOnly" value="yes" required>
+                      <span>I am not applying only for a certificate.</span>
+                    </label>
+                  </div>
+                  <div class="form-group checkbox-group">
+                    <label class="checkbox-label">
+                      <input type="checkbox" name="expectCollaborate" value="yes" required>
+                      <span>I am willing to collaborate, communicate, and accept feedback.</span>
+                    </label>
+                  </div>
+                  <div class="form-group checkbox-group">
+                    <label class="checkbox-label">
+                      <input type="checkbox" name="expectCommitTime" value="yes" required>
+                      <span>I can commit time consistently during the program.</span>
+                    </label>
+                  </div>
+                </fieldset>
 
-              <fieldset class="form-section">
-                <legend><span class="legend-num">5</span> Expectation &amp; Ethics Check <span class="required" aria-hidden="true">*</span></legend>
-                <p class="helper-text">All boxes must be checked.</p>
+                <div class="form-section form-notes" role="note">
+                  <p>We review applications thoughtfully. If selected, you will receive next steps by email.</p>
+                </div>
 
-                <div class="form-group checkbox-group">
-                  <label class="checkbox-label">
-                    <input type="checkbox" name="expectFreeRealWork" value="yes" required>
-                    <span>I understand this is a <strong>free</strong> program with <strong>real work</strong>.</span>
-                  </label>
+                <div class="form-submit-wrap">
+                  <button type="submit" class="btn btn-primary">
+                    Apply for an internship or fellowship
+                  </button>
+                  <p>No fees, ever. Open to students worldwide.</p>
                 </div>
-                <div class="form-group checkbox-group">
-                  <label class="checkbox-label">
-                    <input type="checkbox" name="expectNotCertificateOnly" value="yes" required>
-                    <span>I am not applying only for a certificate.</span>
-                  </label>
-                </div>
-                <div class="form-group checkbox-group">
-                  <label class="checkbox-label">
-                    <input type="checkbox" name="expectCollaborate" value="yes" required>
-                    <span>I am willing to collaborate, communicate, and accept feedback.</span>
-                  </label>
-                </div>
-                <div class="form-group checkbox-group">
-                  <label class="checkbox-label">
-                    <input type="checkbox" name="expectCommitTime" value="yes" required>
-                    <span>I can commit time consistently during the program.</span>
-                  </label>
-                </div>
-              </fieldset>
-
-              <div class="form-section form-notes" role="note">
-                <p>We review applications thoughtfully. If selected, you will receive next steps by email.</p>
-              </div>
-
-              <div class="form-submit-wrap">
-                <button type="submit" class="btn btn-primary">
-                  Apply for an internship or fellowship
-                </button>
-                <p>No fees, ever. Open to students worldwide.</p>
-              </div>
-            </form>
+              </form>
         </div>
       </div>
     </div>
@@ -459,6 +461,7 @@
             <img src="/assets/images/logo/deeptrics-logo-dark-sm.webp" alt="DeepTrics" width="124" height="64" loading="lazy">
           </a>
           <p>Software products and engineering services, built for the long term.</p>
+          <p class="footer-email"><a href="mailto:contact@deeptrics.com">contact@deeptrics.com</a></p>
         </div>
         <nav class="footer-col" aria-labelledby="footer-products">
           <h2 id="footer-products">Products</h2>

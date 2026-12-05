@@ -406,6 +406,11 @@ strong { color: var(--ink); font-weight: 600; }
 .who-list li:first-child { border-top: 1px solid var(--line); }
 .who-list h3 { font-size: 18px; }
 .who-list p { font-size: 15px; margin-top: 6px; }
+.contact-emails-title { margin-top: 40px; }
+.contact-emails li { padding: 14px 0; }
+.contact-emails h3 { font-size: 16px; }
+.contact-emails p { margin-top: 4px; }
+.contact-emails a, .legal-entities a { overflow-wrap: anywhere; }
 
 .form-card { background: #fff; border: 1px solid var(--line); border-radius: 8px; padding: 36px; box-shadow: 0 24px 48px -28px rgba(10, 23, 48, .25); }
 @media (max-width: 480px) { .form-card { padding: 24px 20px; } }
@@ -506,6 +511,8 @@ strong { color: var(--ink); font-weight: 600; }
 .footer-main { display: grid; grid-template-columns: minmax(0, 1.4fr) repeat(3, minmax(0, 1fr)); gap: 40px 48px; padding-bottom: 56px; }
 .footer-brand img { height: 64px; width: auto; }
 .footer-brand p { margin-top: 16px; max-width: 320px; line-height: 1.6; }
+.footer-brand .footer-email { margin-top: 4px; }
+.footer-email a { display: inline-flex; align-items: center; min-height: 40px; color: #fff; font-weight: 500; }
 .footer-col h2 { font-size: 15px; font-weight: 600; letter-spacing: 0; color: #fff; margin-bottom: 8px; }
 .footer-col ul { display: grid; }
 .footer-col a, .footer-legal a { display: inline-flex; align-items: center; min-height: 40px; color: #AFC0DE; }
